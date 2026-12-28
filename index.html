@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0b1220" />
-    <meta name="color-scheme" content="dark" />
-    <title>Dor Aka</title>
+    <meta name="theme-color" content="#f5f4ec" />
+    <meta name="color-scheme" content="light" />
+    <title>Dor Aka — Software &amp; AI</title>
     <meta
       name="description"
       content="Dor Aka builds software, AI agents, and the systems around them."
@@ -35,139 +35,42 @@
       content="AI agents, software, and the systems around them."
     />
     <meta name="twitter:image" content="https://d0raka.cc/assets/og.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href="/src/styles.css" />
   </head>
-  <body>
+  <body id="top">
     <a class="skip" href="#main">Skip to content</a>
-
-    <div class="grain" aria-hidden="true"></div>
-    <div class="field" aria-hidden="true">
-      <div class="field__grid field__grid--fine"></div>
-      <div class="field__grid field__grid--major"></div>
-      <div class="field__nodes"></div>
-      <div class="field__beam"></div>
-      <div class="field__sweep"></div>
-    </div>
-    <div class="scan" aria-hidden="true"></div>
-
-    <header class="nav menubar">
-      <div class="nav__inner">
-        <div class="menubar__identity"><a class="nav__brand" href="#top" aria-label="Dor Aka home">Dor Aka</a><span class="menubar__title">Portfolio</span></div>
-        <div class="menubar__state" aria-label="Local time">
-          <time id="menu-clock" datetime="" aria-label="Local time"></time>
-        </div>
-      </div>
+    <header class="shell mast">
+      <a class="brand" href="#top" aria-label="Dor Aka home"><span aria-hidden="true" class="brandmark">d.</span> dor aka</a>
+      <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
     </header>
-
-    <main class="stage" id="main">
-      <div class="monument">
-        <h1 class="wordmark" id="top" aria-label="DOR" data-sheen>
-          <span class="glyph">D</span>
-          <span class="zero">
-            <span class="glyph glyph--open">O</span>
-            <span class="pair" aria-hidden="true">
-              <span class="dot"></span>
-              <span class="dot"></span>
-            </span>
-          </span>
-          <span class="glyph">R</span>
-        </h1>
-        <div class="monument__copy">
-          <p class="lede">I build useful things and keep them running.</p>
-          <p class="hero__kicker">
-            <span data-type>build · ship · maintain</span><span class="caret" aria-hidden="true"></span>
-          </p>
+    <main id="main" class="shell">
+      <section class="hero" aria-labelledby="intro">
+        <div class="intro"><p class="eyebrow"><i></i> Software &amp; AI engineering</p>
+          <h1 id="intro">Dor Aka<span>.</span></h1>
+          <p class="lede">I build useful things<br>and keep them running.</p>
+          <div class="actions"><a class="button" href="#work">Explore my work <span aria-hidden="true">↓</span></a><a class="under" href="./Dor_Aka_CV_2026_EN.pdf">View CV ↗</a></div>
         </div>
-      </div>
-
-      <section class="board" aria-label="About, work, and contact">
-        <article class="cell desktop-window" id="about" data-window="about" data-scene-item="about" data-active>
-          <div class="panel panel--about">
-            <div class="window-bar" data-drag-handle>
-              <span class="window-controls">
-                <button class="window-control window-control--close" type="button" data-window-action="close" aria-label="Close About"></button>
-                <button class="window-control window-control--minimize" type="button" data-window-action="minimize" aria-label="Minimize About"></button>
-                <button class="window-control window-control--maximize" type="button" data-window-action="maximize" aria-label="Maximize About"></button>
-              </span>
-              <span>about.txt</span>
-            </div>
-            <section class="about-section" id="about-intro" data-about-section="about" data-section-active>
-              <p>I'm Dor Aka, a Computer Science student at HIT.</p>
-              <p>I build apps, automations, and AI agents, turning ideas into working products while maintaining high coding standards.</p>
-            </section>
-            <section class="about-section" id="work" data-about-section="work">
-              <p>Seeking a student role in software development or AI engineering. Fast learner, problem solver, and ready to deliver meaningful value to an experienced team.</p>
-            </section>
-            <section class="about-section" id="contact" data-about-section="contact">
-              <p>Let's build something together.</p>
-              <p class="panel__links"><a href="https://github.com/d0raka" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/d0raka" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://x.com/d0rz_x" target="_blank" rel="noopener noreferrer">X ↗</a><a href="mailto:dor.aka.inbox@gmail.com" aria-label="Email Dor Aka at dor.aka.inbox@gmail.com">Email ↗</a></p>
-            </section>
-          </div>
-        </article>
+        <div class="plate" aria-hidden="true"><img src="./assets/knot.webp" alt="" width="960" height="820"><span class="plus tl">+</span><span class="plus tr">+</span><span class="plus bl">+</span><span class="plus br">+</span></div>
       </section>
-
-      <section class="projects" aria-label="Selected projects">
-        <article class="project-window project-window--court desktop-window" data-window="tennis" data-scene-item="tennis">
-          <div class="window-bar" data-drag-handle><span class="window-controls"><button class="window-control window-control--close" type="button" data-window-action="close" aria-label="Close Courtside Tennis"></button><button class="window-control window-control--minimize" type="button" data-window-action="minimize" aria-label="Minimize Courtside Tennis"></button><button class="window-control window-control--maximize" type="button" data-window-action="maximize" aria-label="Maximize Courtside Tennis"></button></span><span>courtside.tennis</span></div>
-          <a class="project-window__body" href="https://d0raka.github.io/courtside-tennis/index.html" target="_blank" rel="noopener noreferrer" aria-label="Play Courtside Tennis, opens in a new tab">
-            <span class="project-window__art project-window__art--court"><iframe src="https://d0raka.github.io/courtside-tennis/index.html" title="Courtside Tennis preview" loading="lazy" tabindex="-1"></iframe></span>
-            <span class="project-window__details"><span class="project-window__number">PROJECT 01 / GAME</span><strong>Courtside Tennis</strong><span>A browser tennis game controlled by two phones.</span></span>
+      <section id="work" aria-labelledby="work-title">
+        <h2 id="work-title">Selected work<span>.</span></h2>
+        <div class="projects">
+          <a class="project" href="https://d0raka.github.io/courtside-tennis/index.html">
+            <div class="art tennis" aria-hidden="true"><div class="court"><b></b></div><i class="ball"></i></div>
+            <div class="project-info"><small>Browser game</small><h3>Courtside Tennis</h3><p>A browser tennis game controlled by two phones.</p><strong>Play the game ↗</strong></div>
           </a>
-        </article>
-        <article class="project-window project-window--safe desktop-window" data-window="keepsafe" data-scene-item="keepsafe">
-          <div class="window-bar" data-drag-handle><span class="window-controls"><button class="window-control window-control--close" type="button" data-window-action="close" aria-label="Close KeepSafe"></button><button class="window-control window-control--minimize" type="button" data-window-action="minimize" aria-label="Minimize KeepSafe"></button><button class="window-control window-control--maximize" type="button" data-window-action="maximize" aria-label="Maximize KeepSafe"></button></span><span>keepsafe.app</span></div>
-          <a class="project-window__body" href="https://github.com/d0raka/keepsafe" target="_blank" rel="noopener noreferrer" aria-label="KeepSafe on GitHub, opens in a new tab">
-            <span class="project-window__art project-window__art--safe" aria-hidden="true"><span>◆</span></span>
-            <span class="project-window__details"><span class="project-window__number">PROJECT 02 / SECURITY</span><strong>KeepSafe</strong><span>A local-first encrypted password manager.</span></span>
+          <a class="project" href="https://github.com/d0raka/keepsafe">
+            <div class="art safe" aria-hidden="true"><div class="dial"><i></i></div></div>
+            <div class="project-info"><small>Security</small><h3>KeepSafe</h3><p>A local-first encrypted password manager.</p><strong>View repository ↗</strong></div>
           </a>
-        </article>
-        <article class="project-window project-window--server desktop-window" data-window="server" data-scene-item="server">
-          <div class="window-bar" data-drag-handle><span class="window-controls"><button class="window-control window-control--close" type="button" data-window-action="close" aria-label="Close Server Control"></button><button class="window-control window-control--minimize" type="button" data-window-action="minimize" aria-label="Minimize Server Control"></button><button class="window-control window-control--maximize" type="button" data-window-action="maximize" aria-label="Maximize Server Control"></button></span><span>server.control</span></div>
-          <a class="project-window__body" href="https://github.com/d0raka/claude-server-control-plugin" target="_blank" rel="noopener noreferrer" aria-label="Server Control Plugin on GitHub, opens in a new tab">
-            <span class="project-window__art project-window__art--server" aria-hidden="true"><span>&gt;_</span></span>
-            <span class="project-window__details"><span class="project-window__number">PROJECT 03 / TOOLS</span><strong>Server Control</strong><span>Remote computer control through SSH and Tailscale.</span></span>
+          <a class="project" href="https://github.com/d0raka/claude-server-control-plugin">
+            <div class="art server" aria-hidden="true"><div class="rack"><i></i><i></i><i></i></div></div>
+            <div class="project-info"><small>Developer tooling</small><h3>Server Control</h3><p>Remote computer control through SSH and Tailscale.</p><strong>View repository ↗</strong></div>
           </a>
-        </article>
+        </div>
       </section>
+      <section id="about" class="about" aria-labelledby="about-title"><h2 id="about-title">About me<span>.</span></h2><div><p>I'm Dor, a Computer Science student at HIT. I build apps, automations, and AI agents, and I enjoy taking an idea all the way to a working product.</p><p>I'm looking for a student role in software development or AI engineering.</p><a class="under" href="./Dor_Aka_CV_2026_EN.pdf" download>Download my CV ↓</a></div></section>
     </main>
-
-    <nav class="dock" aria-label="Apps and links">
-      <a class="dock__app" href="#about" data-open-about aria-label="About"><span class="dock__icon dock__icon--about" aria-hidden="true">DA</span><span>About</span></a>
-      <button class="dock__app" type="button" data-open-projects aria-label="Open projects"><span class="dock__icon dock__icon--projects" aria-hidden="true"><span class="project-app-mark"></span></span><span>Projects</span></button>
-      <button class="dock__app" type="button" data-open-cv aria-label="Open CV"><span class="dock__icon dock__icon--cv" aria-hidden="true"><img src="assets/cv-mark.svg" alt="" /></span><span>CV</span></button>
-      <span class="dock__divider" aria-hidden="true"></span>
-      <a class="dock__app" href="https://github.com/d0raka" target="_blank" rel="noopener noreferrer" aria-label="GitHub, opens in a new tab"><span class="dock__icon dock__icon--github" aria-hidden="true"><img src="assets/github-mark.svg" alt="" /></span><span>GitHub</span></a>
-      <a class="dock__app" href="https://www.linkedin.com/in/d0raka" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn, opens in a new tab"><span class="dock__icon dock__icon--linkedin" aria-hidden="true"><span>in</span></span><span>LinkedIn</span></a>
-      <a class="dock__app" href="https://x.com/d0rz_x" target="_blank" rel="noopener noreferrer" aria-label="X, opens in a new tab"><span class="dock__icon dock__icon--x" aria-hidden="true">𝕏</span><span>X</span></a>
-    </nav>
-
-    <dialog class="cv-window" id="cv-dialog" aria-label="Dor Aka CV">
-      <div class="cv-window__bar window-bar" data-cv-drag-handle>
-        <span class="window-controls">
-          <button class="window-control window-control--close" type="button" data-cv-action="close" aria-label="Close CV"></button>
-          <button class="window-control window-control--minimize" type="button" data-cv-action="minimize" aria-label="Minimize CV"></button>
-          <button class="window-control window-control--maximize" type="button" data-cv-action="maximize" aria-label="Maximize CV"></button>
-        </span>
-        <span class="cv-window__title"><img src="assets/cv-mark.svg" alt="" /> doraka.cv</span>
-        <div class="cv-window__actions"><a class="cv-window__download" href="./Dor_Aka_CV_2026_EN.pdf" download="Dor_Aka_CV_2026_EN.pdf">Download CV ↓</a></div>
-      </div>
-      <iframe class="cv-window__viewer" src="./Dor_Aka_CV_2026_EN.pdf#view=FitH" title="Dor Aka CV PDF"></iframe>
-    </dialog>
-
-    <footer class="foot">
-      <p class="foot__brand">Dor Aka</p>
-      <p class="foot__meta"><time datetime="2026">2026</time></p>
-      <p class="foot__clock">
-        <span>local</span>
-        <time id="clock" datetime=""></time>
-      </p>
-    </footer>
-
-    <script type="module" src="/src/main.ts"></script>
+    <footer id="contact"><div class="shell"><h2>Let’s build something.</h2><a class="email" href="mailto:dor.aka.inbox@gmail.com">dor.aka.inbox@gmail.com ↗</a><div class="footline"><span>Dor Aka</span><nav aria-label="Social links"><a href="https://github.com/d0raka">GitHub ↗</a><a href="https://www.linkedin.com/in/d0raka">LinkedIn ↗</a><a href="https://x.com/d0rz_x">X ↗</a></nav></div></div></footer>
   </body>
 </html>
