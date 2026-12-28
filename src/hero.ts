@@ -1,97 +1,78 @@
 export function initHero(): void {
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const root = document.documentElement;
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const mark = document.querySelector<HTMLElement>(".wordmark");
+  const eye = mark?.querySelector<HTMLElement>(".zero");
+  const kicker = document.querySelector<HTMLElement>("[data-type]");
+  const clock = document.getElementById("menu-clock");
+  const footerClock = document.getElementById("clock");
+  const line = kicker?.textContent ?? "";
+  let typing = 0;
+  let frame = 0;
+  let point: { x: number; y: number } | null = null;
 
-  if (!reduce) root.classList.add("motion");
-
-  const pointer = { x: 0.5, y: 0.42, tx: 0.5, ty: 0.42 };
-  const typeTarget = document.querySelector("[data-type]");
-  const clock = document.getElementById("clock");
-  const menuClock = document.getElementById("menu-clock");
-  let running = false;
-
-  function ready() {
-    clockTick();
-    window.setInterval(clockTick, 1000);
-    if (reduce) {
-      if (typeTarget) typeTarget.textContent = "build · ship · maintain";
-      return;
-    }
-    typeLine();
-    window.addEventListener(
-      "pointermove",
-      (event) => {
-        pointer.tx = event.clientX / Math.max(window.innerWidth, 1);
-        pointer.ty = event.clientY / Math.max(window.innerHeight, 1);
-      },
-      { passive: true },
-    );
-    running = true;
-    requestAnimationFrame(frame);
-    document.addEventListener("visibilitychange", () => {
-      running = document.visibilityState === "visible";
-      if (running) requestAnimationFrame(frame);
-    });
-  }
-
-  function typeLine() {
-    if (!typeTarget) return;
-    const node = typeTarget;
-    const full = node.textContent ?? "";
-    node.textContent = "";
-    let i = 0;
-    function step() {
-      if (i <= full.length) {
-        node.textContent = full.slice(0, i);
-        i += 1;
-        window.setTimeout(step, 36);
-      }
-    }
-    window.setTimeout(step, 220);
-  }
-
-  function clockTick() {
+  function tick() {
     const now = new Date();
-    const hh = String(now.getHours()).padStart(2, "0");
-    const mm = String(now.getMinutes()).padStart(2, "0");
-    const ss = String(now.getSeconds()).padStart(2, "0");
-    if (clock instanceof HTMLTimeElement) {
-      clock.dateTime = now.toISOString();
-      clock.textContent = `${hh}:${mm}:${ss}`;
-    }
-    if (menuClock instanceof HTMLTimeElement) {
-      menuClock.dateTime = now.toISOString();
-      menuClock.textContent = `${hh}:${mm}`;
+    const time = now.toTimeString().slice(0, 8);
+    for (const node of [clock, footerClock]) {
+      if (!(node instanceof HTMLTimeElement)) continue;
+      node.dateTime = now.toISOString();
+      node.textContent = node === clock ? time.slice(0, 5) : time;
     }
   }
 
   function gaze() {
-    const el = document.querySelector(".zero");
-    if (!(el instanceof HTMLElement)) return;
-    const box = el.getBoundingClientRect();
-    const cx = box.left + box.width * 0.5;
-    const cy = box.top + box.height * 0.49;
-    let nx = (pointer.x * window.innerWidth - cx) / Math.max(box.width * 0.42, 1);
-    let ny = (pointer.y * window.innerHeight - cy) / Math.max(box.height * 0.42, 1);
-    if (nx > 1) nx = 1;
-    else if (nx < -1) nx = -1;
-    if (ny > 1) ny = 1;
-    else if (ny < -1) ny = -1;
-    root.style.setProperty("--lx", nx.toFixed(3));
-    root.style.setProperty("--ly", ny.toFixed(3));
+    frame = 0;
+    if (!mark || !eye) return;
+    let x = 0;
+    let y = 0;
+    if (point && !motion.matches) {
+      const box = eye.getBoundingClientRect();
+      const dx = point.x - box.left - box.width / 2;
+      const dy = point.y - box.top - box.height / 2;
+      const radius = Math.max(box.width * 1.5, Math.hypot(dx, dy), 1);
+      x = dx / radius;
+      y = dy / radius;
+    }
+    mark.style.setProperty("--lx", x.toFixed(3));
+    mark.style.setProperty("--ly", y.toFixed(3));
   }
 
-  function frame() {
-    if (!running) return;
-    pointer.x += (pointer.tx - pointer.x) * 0.1;
-    pointer.y += (pointer.ty - pointer.y) * 0.1;
-    gaze();
-    requestAnimationFrame(frame);
+  function queueGaze() {
+    if (!frame) frame = requestAnimationFrame(gaze);
   }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", ready);
-  } else {
-    ready();
+  function rest() {
+    point = null;
+    queueGaze();
   }
+  function follow(event: PointerEvent) {
+    if (motion.matches || !event.isPrimary) return;
+    point = { x: event.clientX, y: event.clientY };
+    queueGaze();
+  }
+  function applyPreference() {
+    document.documentElement.classList.toggle("motion", !motion.matches);
+    window.clearInterval(typing);
+    if (kicker) kicker.textContent = line;
+    rest();
+  }
+  applyPreference();
+  motion.addEventListener("change", applyPreference);
+  if (!motion.matches && kicker) {
+    let count = 0;
+    kicker.textContent = "";
+    typing = window.setInterval(() => {
+      kicker.textContent = line.slice(0, ++count);
+      if (count >= line.length) window.clearInterval(typing);
+    }, 30);
+  }
+  window.addEventListener("pointermove", follow, { passive: true });
+  window.addEventListener("pointerdown", follow, { passive: true });
+  window.addEventListener("pointerup", event => { if (event.pointerType === "touch") rest(); });
+  document.documentElement.addEventListener("pointerleave", rest);
+  window.addEventListener("pointercancel", rest);
+  window.addEventListener("blur", rest);
+  window.addEventListener("resize", rest);
+  window.addEventListener("scroll", rest, { passive: true });
+  tick();
+  window.setInterval(tick, 1000);
 }
