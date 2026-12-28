@@ -127,10 +127,10 @@ export function initDesktop(): void {
 
   window.setTimeout(() => {
     if (!aboutTouched && aboutWindow) openWindow(aboutWindow);
-  }, 3000);
+  }, 750);
   window.setTimeout(() => {
     if (!projectsTouched) projectWindows.forEach(openWindow);
-  }, 3800);
+  }, 1100);
 
   for (const item of appWindows) {
     item.addEventListener("pointerdown", () => {
